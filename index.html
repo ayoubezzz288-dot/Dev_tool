@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111318">
+  <meta name="description" content="محرر صور بسيط يعمل داخل متصفحك — عدّل صورك ونزّلها دون رفعها إلى أي خادم.">
+  <title>لَمسة — محرر الصور</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="لمسة، الصفحة الرئيسية"><span class="brand-mark">ل</span><span>لَمسة<span class="brand-sub">استوديو الصور</span></span></a>
+    <div class="top-actions"><span class="privacy"><span class="privacy-dot"></span> صورك تبقى على جهازك</span><button class="button button-primary" id="downloadTop" disabled><span aria-hidden="true">↓</span> تنزيل الصورة</button></div>
+  </header>
+
+  <main class="workspace">
+    <section class="intro"><div><p class="eyebrow">استوديو إبداعك، ببساطة</p><h1>كل صورة لها <span>لمستها.</span></h1><p class="intro-copy">عدّل صورك بسرعة وبخصوصية تامة. ارفع صورة، اضبط الألوان، ثم نزّل نتيجتك.</p></div><div class="intro-decoration" aria-hidden="true">✳</div></section>
+
+    <section class="editor" aria-label="محرر الصور">
+      <div class="canvas-area" id="dropZone">
+        <div class="canvas-toolbar"><span class="canvas-label"><span class="live-dot"></span> مساحة العمل</span><span class="file-name" id="fileName">لا توجد صورة محددة</span></div>
+        <div class="preview-wrap" id="previewWrap">
+          <div class="empty-state" id="emptyState"><div class="upload-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M24 32V9m0 0-9 9m9-9 9 9M9 29v9a3 3 0 0 0 3 3h24a3 3 0 0 0 3-3v-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h2>ابدأ بصورة من جهازك</h2><p>اسحب الصورة إلى هنا أو اخترها من ملفاتك</p><button class="button button-primary" id="chooseButton">اختيار صورة</button><span class="file-hint">JPG أو PNG أو WebP · حتى 20 ميغابايت</span></div>
+          <canvas id="canvas" hidden aria-label="معاينة الصورة بعد التعديل"></canvas>
+        </div>
+        <div class="canvas-footer"><span id="imageDimensions">تعديلاتك تظهر مباشرة</span><button class="text-button" id="resetButton" disabled>إعادة ضبط الكل ↺</button></div>
+        <input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+      </div>
+
+      <aside class="controls" aria-label="أدوات التعديل">
+        <div class="panel-heading"><div><p class="eyebrow">تحكّم بالتفاصيل</p><h2>التعديلات</h2></div><span class="adjust-icon" aria-hidden="true">☷</span></div>
+        <div class="control-group"><div class="group-title"><span class="group-icon">◐</span><h3>الإضاءة والألوان</h3></div>
+          <label class="slider-control" for="brightness"><span>السطوع</span><output id="brightnessValue">100%</output><input id="brightness" type="range" min="0" max="200" value="100" disabled></label>
+          <label class="slider-control" for="contrast"><span>التباين</span><output id="contrastValue">100%</output><input id="contrast" type="range" min="0" max="200" value="100" disabled></label>
+          <label class="slider-control" for="saturation"><span>التشبّع</span><output id="saturationValue">100%</output><input id="saturation" type="range" min="0" max="200" value="100" disabled></label>
+        </div>
+        <div class="control-group effects"><div class="group-title"><span class="group-icon">✧</span><h3>لمسات سريعة</h3></div>
+          <div class="preset-grid"><button class="preset" data-preset="original" disabled><span class="preset-swatch swatch-original">◉</span>أصلية</button><button class="preset" data-preset="mono" disabled><span class="preset-swatch swatch-mono">◐</span>أبيض وأسود</button><button class="preset" data-preset="warm" disabled><span class="preset-swatch swatch-warm">☀</span>دافئة</button><button class="preset" data-preset="cool" disabled><span class="preset-swatch swatch-cool">❄</span>باردة</button></div>
+        </div>
+        <div class="control-group transform-group"><div class="group-title"><span class="group-icon">⤾</span><h3>تدوير وقلب</h3></div><div class="transform-buttons"><button class="tool-button" id="rotateLeft" disabled title="تدوير لليسار">↶ <span>يسار</span></button><button class="tool-button" id="rotateRight" disabled title="تدوير لليمين">↷ <span>يمين</span></button><button class="tool-button" id="flipHorizontal" disabled title="قلب أفقي">⇆ <span>قلب أفقي</span></button><button class="tool-button" id="flipVertical" disabled title="قلب عمودي">⇅ <span>قلب عمودي</span></button></div></div>
+        <div class="privacy-note"><span aria-hidden="true">♧</span><p><strong>خصوصيتك أولاً</strong><br>تتم معالجة الصور في متصفحك ولا تُرفع إلى أي خادم.</p></div>
+      </aside>
+    </section>
+    <footer><span>صُنع بعناية لكل صورة.</span><span>لَمسة © <span id="year"></span></span></footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
